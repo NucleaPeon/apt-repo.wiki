@@ -10,11 +10,11 @@ This tutorial assumes you are running on a Debian distribution.
 
 ## Method Gotchas:
 
-1. architecture is assumed to be `arch` of the host machine. I have methods in place to convert certain arch strings like "x86_64" to "amd64", but some architectures may slip through the cracks. 
+1. architecture is assumed to be `arch` of the host machine. I have methods in place to convert certain arch strings like `x86_64` to `amd64`, but some architectures may slip through the cracks. 
 
-2. Only one architecture is supplied, not source or any other architectures you want to support. Running "--architecture amd64 i386 source armhf" would provide multiple architectures
+2. Only one architecture is supplied, not source or any other architectures you want to support. Running `--architecture amd64 i386 source armhf` would provide multiple architectures
 
-3. Defaults to "stable" as the platform. (Perhaps testing is a more sane default)
+3. Defaults to `stable` as the platform. (Perhaps testing is a more sane default)
 
 # Specific Method
     apt-repo create -d /var/www -f unstable testing
@@ -39,7 +39,7 @@ You will need the following line from the info output:
        ...
     }
 
-Take the webserverroot value and put it in your apache configuration. For this example, I modify the /etc/apache2/sites-enabled/000-default file and use the following configuration:
+Take the webserverroot value and put it in your apache configuration. For this example, I modify the `/etc/apache2/sites-enabled/000-default` file and use the following configuration:
 
     <VirtualHost *:80>
         ServerAdmin webmaster@localhost
@@ -60,14 +60,14 @@ Take the webserverroot value and put it in your apache configuration. For this e
         CustomLog ${APACHE_LOG_DIR}/access.log combined
     </VirtualHost>
 
-Note that **DocumentRoot** is the webserverroot line in the info action.
+Note that `DocumentRoot` is the webserverroot line in the info action.
 
 In order for apache2 to read the repository, you must change permissions of the repository directory.
 
     chown -R www-data:www-data /home/pi/apt-repo/apt-repo/foo/
 
-You can also change permissions to www-data:$USER if you want filesystem access from your user to those files.
-Remember to restart apache2 for settings to take place.
+You can also change permissions to `www-data:$USER` if you want filesystem access from your user to those files.
+Remember to restart `apache2` for settings to take place.
 
 # Publish to your Sources File
 
