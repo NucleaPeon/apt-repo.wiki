@@ -2,10 +2,11 @@ This tutorial assumes you are running on a Debian distribution.
 
 
 # Fastest Method
-    apt-repo create # Creates a folder named "foo" when -d or --directory not specified in current directory
+    # Creates a folder named "foo" when -d or --directory not specified in current directory
+    apt-repo create 
     apt-repo add [ your .deb files here ]
-    # grab the information for setting up a repository here:
-    apt-repo info # outputs information in json format.
+    # grab the information for setting up a repository here and outputs in json format:
+    apt-repo info 
 
 ## Method Gotchas:
 
