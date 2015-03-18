@@ -10,11 +10,11 @@ This tutorial assumes you are running on a Debian distribution.
 
 ## Method Gotchas:
 
-1: architecture is assumed to be `arch` of the host machine. I have methods in place to convert certain arch strings like "x86_64" to "amd64", but some architectures may slip through the cracks. 
+1. architecture is assumed to be `arch` of the host machine. I have methods in place to convert certain arch strings like "x86_64" to "amd64", but some architectures may slip through the cracks. 
 
-2: Only one architecture is supplied, not source or any other architectures you want to support. Running "--architecture amd64 i386 source armhf" would provide multiple architectures
+2. Only one architecture is supplied, not source or any other architectures you want to support. Running "--architecture amd64 i386 source armhf" would provide multiple architectures
 
-3: Defaults to "stable" as the platform. (Perhaps testing is a more sane default)
+3. Defaults to "stable" as the platform. (Perhaps testing is a more sane default)
 
 # Specific Method
     apt-repo create -d /var/www -f unstable testing
@@ -23,9 +23,9 @@ This tutorial assumes you are running on a Debian distribution.
 
 ## Method Gotchas
 
-1: Like the Fastest Method gotchas, many settings are auto-determined unless specified.
-2: Arguments must be specified in each command or the repository may not be detected (therefore accessible). I will implement a configuration file later that automatically sets these options without having to specify them for ecah command.
-3: The number of options in each command can be large if repository is customized heavily.
+1. Like the Fastest Method gotchas, many settings are auto-determined unless specified.
+2. Arguments must be specified in each command or the repository may not be detected (therefore accessible). I will implement a configuration file later that automatically sets these options without having to specify them for ecah command.
+3. The number of options in each command can be large if repository is customized heavily.
     
 # apt-repo info Example
 (This example is based off my raspberry pi setup with no command line arguments supplied)
