@@ -24,7 +24,9 @@ This tutorial assumes you are running on a Debian distribution.
 ## Method Gotchas
 
 1. Like the Fastest Method gotchas, many settings are auto-determined unless specified.
+
 2. Arguments must be specified in each command or the repository may not be detected (therefore accessible). I will implement a configuration file later that automatically sets these options without having to specify them for ecah command.
+
 3. The number of options in each command can be large if repository is customized heavily.
     
 # apt-repo info Example
@@ -37,7 +39,7 @@ You will need the following line from the info output:
        ...
     }
 
-1. Take the webserverroot value and put it in your apache configuration. For this example, I modify the /etc/apache2/sites-enabled/000-default file and use the following configuration:
+Take the webserverroot value and put it in your apache configuration. For this example, I modify the /etc/apache2/sites-enabled/000-default file and use the following configuration:
 
     <VirtualHost *:80>
         ServerAdmin webmaster@localhost
