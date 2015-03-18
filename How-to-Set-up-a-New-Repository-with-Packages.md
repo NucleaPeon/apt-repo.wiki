@@ -72,3 +72,4 @@ Remember to restart `apache2` for settings to take place.
 # Publish to your Sources File
 
     apt-repo export > /etc/apt/sources.list/myrepo.list
+    apt-get update
