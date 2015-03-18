@@ -16,9 +16,12 @@ The following are acceptable actions to perform with apt-repo:
 
 * create
 * delete
+* modify
 * gpg (in progress)
 * info
 * add
+* export
+* valid
 * remove
 * haspkg
 * help
