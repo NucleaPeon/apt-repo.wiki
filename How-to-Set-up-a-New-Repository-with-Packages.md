@@ -11,7 +11,9 @@ This tutorial assumes you are running on a Debian distribution.
 ## Method Gotchas:
 
 1: architecture is assumed to be `arch` of the host machine. I have methods in place to convert certain arch strings like "x86_64" to "amd64", but some architectures may slip through the cracks. 
+
 2: Only one architecture is supplied, not source or any other architectures you want to support. Running "--architecture amd64 i386 source armhf" would provide multiple architectures
+
 3: Defaults to "stable" as the platform. (Perhaps testing is a more sane default)
 
 # Specific Method
