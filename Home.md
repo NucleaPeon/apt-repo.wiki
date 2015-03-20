@@ -30,3 +30,24 @@ The following are acceptable actions to perform with `apt-repo`:
 
 
 ## apt-pkg
+
+`apt-pkg` is used for compiling and updating the package contents (in tandem with the control file) so you always get the latest package metadata. 
+
+The following are acceptable actions to perform with `apt-pkg`:
+
+* `create`
+* `delete`
+* `modify`
+* `add`
+* `remove` or `rem`
+* `update`
+* `build`
+* `valid`
+* `info`
+* `licenses`
+* `sections`
+* `help`
+
+## TODO
+
+* update repo and package versioning, control file version
