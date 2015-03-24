@@ -91,6 +91,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
 4. Make sure `apache2` can read the directory:
 
     `chown -R $USER:www-data foo/ && chmod -R 755 foo/`
+    Running this from a root-only accessible directory may cause apache and apt to output `403 forbidden` errors.
 5. Enable the repository in your sources lists:
 
     `apt-repo export > /etc/apt/sources.list.d/mypackage.list`
