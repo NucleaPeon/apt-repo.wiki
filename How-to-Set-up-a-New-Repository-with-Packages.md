@@ -87,6 +87,9 @@ To keep the tutorial brief, no additional command line arguments will be used. H
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
     </VirtualHost>
     ```
+    
+    Depending on the apache setup, you may have to use a `DocumentRoot` that omits the `debian` suffix. Ex: 
+    `/home/$USER/foo` 
 
 4. Make sure `apache2` can read the directory:
 
