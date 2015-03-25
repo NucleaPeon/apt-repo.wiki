@@ -62,7 +62,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
         "webserverroot": "/home/$USER/foo/debian"
     }
     ```
-    `foo` will be whatever your `--directory` or `-d` argument specifies.
+    `/home/$USER/foo` will be whatever your `--directory` or `-d` argument specifies.
 
 3. Change your `apache2` `DocumentRoot`:
 
