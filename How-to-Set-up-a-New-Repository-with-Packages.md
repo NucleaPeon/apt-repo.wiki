@@ -9,8 +9,6 @@ To keep the tutorial brief, no additional command line arguments will be used. H
 * `--restrictions`: `main`, `non-free`
 * `--architecture`: Defaults to your current arch, but recommended are: `all`, `source`, and your current arch. (You can find your current architecture by running `arch` on your command line)
 
-**To reiterate: they must be supplied with every** `apt-repo` **command** to take effect.
-
 # Tutorial
 
 ## Pre-Requisites
@@ -23,31 +21,28 @@ To keep the tutorial brief, no additional command line arguments will be used. H
 
 1. Create the package: 
 
-    `apt-repo create`
+    `apt-repo create -d /var/www`
 2. Create an empty Package:
 
     `apt-pkg create mypackage`
-3. Create the directory structure for our Package script:
-
-    `mkdir -p ./usr/local/bin`
-4. Create the script for the Package, save to `./usr/local/bin/helloworld`:
+3. Create the Package script:
 
     ```
     #!/usr/bin/env python3
     print("Hello World")
     ```
-5. Give our script run permissions:
+    (Save to `helloworld` (no extension) and make it executable: `chmod +x helloworld`)
+    
+4. Add the script to the package file database:
 
-    `chmod a+x ./usr/local/bin/helloworld`
-6. Add script to our Package:
+    `apt-pkg add mypackage helloworld usr/local/bin`
 
-    `apt-pkg add mypackage usr`
-7. Build the empty Package:
+5. Build the empty Package:
 
     `apt-pkg build mypackage`
-8. Add the empty Package to the Repository:
+6. Add the empty Package to the Repository:
 
-    `apt-repo add mypackage_0.1_[arch].deb`
+    `apt-repo add mypackage_0.1_[arch].deb -d /var/www`
 
 ## Host the Repository
 
@@ -59,7 +54,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
     ```
     {
         ...
-        "webserverroot": "/home/$USER/foo/debian"
+        "webserverroot": "/var/www/debian"
     }
     ```
     `/home/$USER/foo` will be whatever your `--directory` or `-d` argument specifies.
@@ -70,7 +65,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
    <VirtualHost *:80>
 	ServerAdmin webmaster@localhost
 
-	DocumentRoot /home/$USER/foo/debian
+	DocumentRoot /var/www/debian
 	<Directory />
 		Options Indexes FollowSymLinks MultiViews
 		AllowOverride None
@@ -88,12 +83,11 @@ To keep the tutorial brief, no additional command line arguments will be used. H
     </VirtualHost>
     ```
     
-    Depending on the apache setup, you may have to use a `DocumentRoot` that omits the `debian` suffix. Ex: 
-    `/home/$USER/foo` 
+    **Apache pefers to host files in `/var/www`.**
 
 4. Make sure `apache2` can read the directory:
 
-    `chown -R $USER:www-data foo/ && chmod -R 755 foo/`
+    `chown -R $USER:www-data /var/www && chmod -R 755 /var/www`
 5. Enable the repository in your sources lists:
 
     `apt-repo export > /etc/apt/sources.list.d/mypackage.list`
