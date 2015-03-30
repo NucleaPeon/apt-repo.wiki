@@ -24,7 +24,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
     `apt-repo create -d /var/www`
 2. Create an empty Package:
 
-    `apt-pkg create mypackage`
+    `apt-pkg mypackage create`
 3. Create the Package script:
 
     ```
@@ -35,11 +35,11 @@ To keep the tutorial brief, no additional command line arguments will be used. H
     
 4. Add the script to the package file database:
 
-    `apt-pkg add mypackage helloworld usr/local/bin`
+    `apt-pkg mypackage add helloworld usr/local/bin`
 
 5. Build the empty Package:
 
-    `apt-pkg build mypackage`
+    `apt-pkg mypackage build`
 6. Add the empty Package to the Repository:
 
     `apt-repo add mypackage_0.1_[arch].deb -d /var/www`
