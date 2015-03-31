@@ -88,6 +88,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
 4. Make sure `apache2` can read the directory and restart the service:
 
     `chown -R $USER:www-data /var/www && chmod -R 755 /var/www`
+
     `apache2ctl restart` or `/etc/init.d/apache2 restart`
 5. Enable the repository in your sources lists:
 
