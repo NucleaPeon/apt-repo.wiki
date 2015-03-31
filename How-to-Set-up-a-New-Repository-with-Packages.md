@@ -15,7 +15,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
 
 1. You must have a webserver installed. We recommend `apache2` as it is fairly standard across Apple, Microsoft, GNU and Unix -based platforms.
 
-2. `apt-repo` is based on `python3`, this must be installed to run.
+2. `apt-repo` is based on `python3`, this must be installed to run and for this article, a minimum version of `0.9` is required.
 
 ## Create the Repository
 
