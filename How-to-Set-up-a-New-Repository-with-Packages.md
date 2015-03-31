@@ -48,7 +48,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
 
 1. Get repository information:
 
-   `apt-repo info`
+   `apt-repo info -d /var/www`
 2. Find the `webserverroot` line:
 
     ```
@@ -90,7 +90,7 @@ To keep the tutorial brief, no additional command line arguments will be used. H
     `chown -R $USER:www-data /var/www && chmod -R 755 /var/www`
 5. Enable the repository in your sources lists:
 
-    `apt-repo export > /etc/apt/sources.list.d/mypackage.list`
+    `apt-repo export -d /var/www > /etc/apt/sources.list.d/mypackage.list`
 6. Update your repositories:
 
     `apt-get update`
