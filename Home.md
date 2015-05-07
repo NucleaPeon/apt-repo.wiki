@@ -37,7 +37,6 @@ The following are acceptable actions to perform with `apt-pkg`:
 
 * `create`
 * `delete`
-* `modify`
 * `add`
 * `remove` or `rem`
 * `update`
